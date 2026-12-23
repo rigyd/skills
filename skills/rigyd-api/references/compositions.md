@@ -42,7 +42,7 @@ Automatic records expose `workflow.status`, `stage`, `progress`, `error`, `assum
 
 ## prototype.start / prototype.convert
 
-Both bind to `POST /compositions/:id/submit`, JSON body optionally containing `generation_method` and `asset_license` (string ≤200 characters, default proprietary). Prototype start also accepts `geometry_builder`. Inspect the composition first:
+Both bind to `POST /compositions/:id/submit`, JSON body optionally containing `generation_method`, `asset_license` (string ≤200 characters, default proprietary) and `collision` (`exact`, the default, or `simple`; `POST /compositions/generate` takes it too). Prototype start also accepts `geometry_builder`. Inspect the composition first:
 
 | Existing state | What `/submit` does |
 | --- | --- |

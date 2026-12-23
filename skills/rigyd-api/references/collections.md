@@ -35,7 +35,7 @@ Each group is exactly one of `brief` + `count` (1–30), `product`, or `items` (
 - `purpose` is what the robot practises. It decides what varies between the picks and which parts get joints or come apart; everything else stays fixed.
 - `avoid` is what to leave out, in plain words. Every product is checked against it.
 
-Put variety, sub-counts and materials in the `brief` text. `exclude` takes exact product names to skip, such as products the caller already has. `vary`, `mix`, `materials`, `assembly`, `robot` and `context` are deprecated: they are folded into the text, so do not send them. Leave out fields the caller did not ask for; `auto_approve` and `auto_submit` default to `false`, and setting either is a spending decision.
+Put variety, sub-counts and materials in the `brief` text. `exclude` takes exact product names to skip, such as products the caller already has. `vary`, `mix`, `materials`, `assembly`, `robot` and `context` are deprecated: they are folded into the text, so do not send them. `collision` (`exact`, the default, or `simple`) applies to every item. Leave out fields the caller did not ask for; `auto_approve` and `auto_submit` default to `false`, and setting either is a spending decision.
 
 `202` returns the collection. `data.research_quote` is `{products, credits_per_product, credits_max}`: the research ceiling, charged per product as its research starts and refunded on failure. `402` (with `details.credits_required` and `details.credits_remaining`) means the balance does not cover `credits_max`; nothing was created. `503` means research or its price is unavailable; groups of the caller's own `items` still work. As with every POST here, never resend after an ambiguous failure: list collections and look for it first.
 

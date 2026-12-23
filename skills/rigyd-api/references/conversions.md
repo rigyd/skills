@@ -11,6 +11,7 @@ Contract: [file conversion](https://docs.rigyd.com/conversions/3d-to-simready.md
 | `description` | String ≤2000 characters; factual object/physics context |
 | `declared` | JSON object/string: positive `mass_kg`, `volume_m3`, `wall_mm`; `dimensions_m` subset of `length_m`, `width_m`, `height_m`; `materials` string array; `construction=shell|solid`; supported `object_category` from docs |
 | `asset_license` | Source license string ≤200 characters, default proprietary |
+| `collision` | `exact` (default) or `simple`: at most five closed pieces, for an object no robot touches. One welded mesh becomes one block; moving parts always get `exact` |
 | `threshold` | Advanced collision concavity float |
 | `llm_provider` | Advanced material-identification provider string |
 | `skip_validation` | Advanced internal correctness-gate boolean; does not suppress SimReady scoring |
